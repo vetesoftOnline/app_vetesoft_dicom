@@ -1,0 +1,6 @@
+{
+  "appName": "Vetesoft DICOM",
+  "aeTitle": "VETESOFT",
+  "port": 4242,
+  "maxStorageGB": 1
+}

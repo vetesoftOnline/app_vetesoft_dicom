@@ -1,0 +1,74 @@
+{
+  "name": "vetesoft-dicom",
+  "productName": "Vetesoft DICOM",
+  "version": "1.0.0",
+  "description": "Aplicación de captura y gestión de imágenes DICOM para clínicas veterinarias",
+  "license": "MIT",
+  "author": {
+    "name": "Vetesoft",
+    "email": "soportevetesoft@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vetesoftOnline/app_vetesoft_dicom.git"
+  },
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:publish": "electron-builder --win --publish always",
+    "pack": "electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^39.2.4",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.vetesoft.dicom",
+    "productName": "Vetesoft DICOM",
+    "copyright": "Copyright © 2025 Vetesoft",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "public_html/**/*",
+      "config.json",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "publisherName": "Vetesoft"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vetesoft DICOM"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "vetesoftOnline",
+      "repo": "app_vetesoft_dicom",
+      "releaseType": "release"
+    }
+  }
+}
